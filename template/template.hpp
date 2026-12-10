@@ -12,20 +12,20 @@ using str=string;
 using mint=modint;
 
 template<class T=ll>
-using tup2=tuple<T,T>;
+using tup2=tuple<type_identity_t<T>,type_identity_t<T>>;
 template<class T=ll>
-using tup3=tuple<T,T,T>;
+using tup3=tuple<type_identity_t<T>,type_identity_t<T>,type_identity_t<T>>;
 template<class T=ll>
-using tup4=tuple<T,T,T,T>;
+using tup4=tuple<type_identity_t<T>,type_identity_t<T>,type_identity_t<T>,type_identity_t<T>>;
 template<class T=ll>
-using tup5=tuple<T,T,T,T,T>;
+using tup5=tuple<type_identity_t<T>,type_identity_t<T>,type_identity_t<T>,type_identity_t<T>,type_identity_t<T>>;
 template<class T=ll>
-using tup6=tuple<T,T,T,T,T,T>;
+using tup6=tuple<type_identity_t<T>,type_identity_t<T>,type_identity_t<T>,type_identity_t<T>,type_identity_t<T>,type_identity_t<T>>;
 template<class T=ll>
-using tup7=tuple<T,T,T,T,T,T,T>;
+using tup7=tuple<type_identity_t<T>,type_identity_t<T>,type_identity_t<T>,type_identity_t<T>,type_identity_t<T>,type_identity_t<T>,type_identity_t<T>>;
 
 template<class T=ll>
-using vec=vector<T>;
+using vec=vector<type_identity_t<T>>;
 template<class T=ll>
 using vec2=vector<vec<T>>;
 template<class T=ll>
@@ -37,12 +37,12 @@ using vec5=vector<vec4<T>>;
 template<class T=ll>
 using vec6=vector<vec5<T>>;
 
-template<class T>
-using que=queue<T>;
-template<class T>
-using Pque=priority_queue<T>;
-template<class T>
-using pque=priority_queue<T, vector<T>, greater<T>>;
+template<class T=ll>
+using que=queue<type_identity_t<T>>;
+template<class T=ll>
+using Pque=priority_queue<type_identity_t<T>>;
+template<class T=ll>
+using pque=priority_queue<type_identity_t<T>,vector<type_identity_t<T>>,greater<type_identity_t<T>>>;
 
 struct Edge{
   ll from,to,w=1,num=-1;
