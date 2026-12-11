@@ -51,7 +51,7 @@ struct frac{
     __int128 x=a.p*b.q,y=a.q*b.p;
     return x==y?a.p<b.p:x<y;
   }
-  friend bool operator>(frac a,frac b){return a<b;}
-  friend bool operator<=(frac a,frac b){return !(a<b);}
+  friend bool operator>(frac a,frac b){return b<a;}
+  friend bool operator<=(frac a,frac b){return !(b<a);}
   friend bool operator>=(frac a,frac b){return !(b<a);}
 };

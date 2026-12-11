@@ -227,7 +227,6 @@ struct LST{
     Monoid<T> vr=find(a,b,2*k+2,(l+r)/2,r);
     return op(vl,vr);
   }
-  Monoid<T> val(ll a){return find(a,a+1);}
   void update(ll a,ll b,T x){apply(a,b,Operator<T>::update(x));}
   void affine(ll a,ll b,T m,T x){apply(a,b,Operator<T>::affine(m,x));}
   void add(ll a,ll b,T x){apply(a,b,Operator<T>::add(x));}

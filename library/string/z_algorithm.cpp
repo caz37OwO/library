@@ -3,6 +3,7 @@ template<class Iterator>
 vec<ll> z_algorithm(Iterator l, Iterator r){
   ll N=distance(l,r);
   vec<ll> res(N);
+  if(N==0) return res;
   res[0]=N;
   ll i=1,j=0;
   while(i<N){

@@ -10,6 +10,8 @@ using lldub=__float128;
 using str=string;
 
 using mint=modint;
+using mint998=modint998244353;
+using mint107=modint1000000007;
 
 template<class T=ll>
 using tup2=tuple<type_identity_t<T>,type_identity_t<T>>;

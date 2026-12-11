@@ -3,7 +3,7 @@ template<typename T>
 struct Compress{
   vec<T> X;
   Compress(){}
-  Compress(vec<T> &A){add(A);}
+  Compress(vector<T> &A){add(A);}
   void add(vec<T> &A){for(auto v:A) add(v);}
   void add(T v){X.pb(v);}
   ll build(){

@@ -4,7 +4,7 @@ vec<ll> vp;
 ll n0,d0,p0;
 void init_fact(ll N,ll D){
   n0=N,d0=D,p0=mint::mod();
-  fact.resize(D+1),invfact.resize(D+1),fact_large.resize(2*D+1),vp.resize(2*D+1);
+  fact.resize(D+1),invfact.resize(D+1),fact_large.resize(2*D+1),vp.assign(2*D+1,0);
   fact[0]=1;
   for(ll i=1;i<=D;i++) fact[i]=fact[i-1]*i;
   invfact[D]=1/fact[D];

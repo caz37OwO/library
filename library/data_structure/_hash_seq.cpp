@@ -19,7 +19,7 @@ struct SeqHash{
   SeqHash(ll x):SeqHash(){push_back(x);}
   SeqHash(const str &s):SeqHash(){for(auto c:s) push_back(c);}
   template<class T>
-  SeqHash(const vec<T> &a):SeqHash(){for(auto x:a) push_back(x);}
+  SeqHash(const vector<T> &a):SeqHash(){for(auto x:a) push_back(x);}
   template<class T>
   void push_back(const T &x){
     auto [x1,x2]=hash_value(x);

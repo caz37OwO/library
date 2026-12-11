@@ -13,7 +13,7 @@ inline ldub randdouble(ldub l,ldub r){
 }
 
 template<class T>
-void shuf(vec<T>& v){
+void shuf(vector<T>& v){
   shuffle(all(v),rng);
 }
 

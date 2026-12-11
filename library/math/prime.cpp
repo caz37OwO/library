@@ -1,7 +1,7 @@
 #include "template/template.hpp"
 vec<ll> factor;
 void init_factor(ll N){//最小約数
-  factor.resize(N+1);
+  factor.assign(N+1,0);
 	for(ll i=2;i<=N;i++){
 		if(factor[i]) continue;
 		factor[i]=i;
