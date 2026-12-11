@@ -17,6 +17,10 @@ string debug_to_string(long long x) {
   return to_string(x);
 }
 
+string debug_to_string(bool x) {
+  return x ? "1" : "0";
+}
+
 string debug_to_string(int x) {
   return to_string(x);
 }
@@ -157,6 +161,12 @@ void debug_print(const T& e) {
 // ============================================================
 
 template<class T>
+inline constexpr bool debug_is_vector = false;
+
+template<class T, class A>
+inline constexpr bool debug_is_vector<vector<T, A>> = true;
+
+template<class T>
 constexpr bool is_simple_number() {
   return is_integral_v<T> || requires(T x) {
     x.val();
@@ -165,9 +175,7 @@ constexpr bool is_simple_number() {
 
 template<class T>
 void collect_width(const vector<T>& v, int& width) {
-  if constexpr (requires(T x) {
-    x.begin();
-  }) {
+  if constexpr (debug_is_vector<T>) {
     for (auto& x : v) {
       collect_width(x, width);
     }
@@ -187,9 +195,7 @@ void debug_print_vec(const vector<T>& v, int depth, int width = -1) {
     collect_width(v, width);
   }
 
-  if constexpr (requires(T x) {
-    x.begin();
-  }) {
+  if constexpr (debug_is_vector<T>) {
     cerr << "[\n";
 
     for (auto& x : v) {
@@ -320,8 +326,8 @@ void debug_print(const queue<T>& q) {
   cerr << ">";
 }
 
-template<class T>
-void debug_print(const priority_queue<T>& q) {
+template<class T, class C, class Compare>
+void debug_print(const priority_queue<T, C, Compare>& q) {
   auto x = q;
 
   cerr << "<";
@@ -373,10 +379,11 @@ void debug_print(const stack<T>& s) {
 
 #ifdef LOCAL
 
-#define debug(x) \
+#define debug(x) do { \
   cerr << #x << " = "; \
   debug_print(x); \
-  cerr << "\n";
+  cerr << "\n"; \
+} while (false)
 
 #else
 

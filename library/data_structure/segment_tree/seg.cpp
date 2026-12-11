@@ -36,7 +36,7 @@ struct SegTree{
   Monoid<T> e;
   SegTree(){}
   SegTree(ll nn,T x=0):SegTree(vec<T>(nn,x)){}
-  SegTree(vec<T> v){
+  SegTree(vector<T> v){
     e=Monoid<T>::unit();
     sz=(ll)v.size(),n=1;
     while(n<sz) n*=2;

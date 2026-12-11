@@ -18,7 +18,7 @@ struct sparse_table{
   Monoid<T> e;
   sparse_table(){}
   sparse_table(ll nn,T x=0):sparse_table(vec<T>(nn,x)){}
-  sparse_table(vec<T> v){
+  sparse_table(vector<T> v){
     e=Monoid<T>::unit();
     n=(ll)v.size(),b=0;
     while((1<<b)<=n) b++;

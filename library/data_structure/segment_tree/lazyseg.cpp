@@ -51,7 +51,7 @@ struct LST{
   Operator<T> e_om;
   LST(){}
   LST(ll nn,T x=0):LST(vec<T>(nn,x)){}
-  LST(vec<T> v){
+  LST(vector<T> v){
     e_m=Monoid<T>::unit();
     e_om=Operator<T>::id();
     sz=(ll)v.size(),n=1;
