@@ -6,61 +6,77 @@ struct MCF{
   ll N;
   vec2<Edge_MCF> G;
   vec<ll> h,dist,prevv,preve;
-  bool initial_calc;
-  MCF(ll n):N(n),G(n),h(n,0),prevv(n),preve(n),initial_calc(false){}
-  void add(ll from,ll to,ll cap,ll cost){
-    G[from].pb({to,(ll)G[to].size(),cap,cost});
-    G[to].pb({from,(ll)G[from].size()-1,0,-cost});
+  bool initialized=false;
+  MCF(ll n):N(n),G(n),h(n,0),dist(n),prevv(n),preve(n){}
+  ll add(ll from,ll to,ll cap,ll cost){
+    ll a=G[from].size(),b=G[to].size();
+    if(from==to) b++;
+    ll f=initialized&&cost+h[from]-h[to]<0?cap:0;
+    G[from].pb({to,b,cap-f,cost}),G[to].pb({from,a,f,-cost});
+    if(!f||from==to) return (__int128_t)f*cost;
+    auto [flowed,res]=flow(to,from,f);
+    return res+(__int128_t)f*cost;
   }
-  tup2<ll> min_flow(ll s,ll t,ll f){
-    if(!initial_calc){
-      initial_calc=true;
-      h.assign(N,0);
-      bool update=true;
-      for(ll step=0;step<N&&update;step++){
-        update=false;
-        for(ll v=0;v<N;v++){
-          for(auto &e:G[v]){
-            if(e.cap>0&&h[e.to]>h[v]+e.cost){
-              h[e.to]=h[v]+e.cost;
-              update=true;
-            }
+  tup2<ll> min_cost_flow(ll s,ll t,ll f){
+    if(!initialized) init();
+    auto [flowed,res]=flow(s,t,f);
+    return tup(flowed,(ll)res);
+  }
+  void init(){
+    for(ll step=0;step<N;step++){
+      bool update=false;
+      for(ll v=0;v<N;v++){
+        for(auto &e:G[v]){
+          if(e.cap>0&&h[e.to]>h[v]+e.cost){
+            h[e.to]=h[v]+e.cost;
+            update=true;
           }
         }
+      }
+      if(update) continue;
+      initialized=true;
+      return;
+    }
+  }
+  bool dijkstra(ll s,ll t){
+    pque<tup2<ll>> pq;
+    dist.assign(N,INF);
+    dist[s]=0;
+    pq.push(tup(0LL,s));
+    while(!pq.empty()){
+      auto [d,v]=pq.top();
+      pq.pop();
+      if(d!=dist[v]) continue;
+      if(v==t) break;
+      for(ll i=0;i<(ll)G[v].size();i++){
+        auto &e=G[v][i];
+        if(!e.cap) continue;
+        ll nd=d+e.cost+h[v]-h[e.to];
+        if(!chmin(dist[e.to],nd)) continue;
+        prevv[e.to]=v,preve[e.to]=i;
+        pq.push(tup(nd,e.to));
       }
     }
-    ll res=0,flowed=0;
-    while(f>0){
-      pque<tup2<>> pq;
-      dist.assign(N,INF);
-      dist[s]=0;
-      pq.push(tup(0,s));
-      while(!pq.empty()){
-        auto [d,v]=pq.top();
-        pq.pop();
-        if(dist[v]<d) continue;
-        for(ll i=0;i<(ll)G[v].size();i++){
-          Edge_MCF &e=G[v][i];
-          if(e.cap>0&&dist[e.to]>dist[v]+e.cost+h[v]-h[e.to]){
-            dist[e.to]=dist[v]+e.cost+h[v]-h[e.to];
-            prevv[e.to]=v;
-            preve[e.to]=i;
-            pq.push(tup(dist[e.to],e.to));
-          }
-        }
-      }
-      if(dist[t]==INF) return tup(flowed,res);
-      for(ll v=0;v<N;v++){
-        if(dist[v]<INF) h[v]+=dist[v];
-      }
-      ll d=f;
-      for(ll v=t;v!=s;v=prevv[v]) d=min(d,G[prevv[v]][preve[v]].cap);
-      f-=d,flowed+=d,res+=d*(h[t]-h[s]);
+    if(dist[t]==INF) return false;
+    for(ll v=0;v<N;v++) if(dist[v]<dist[t]) h[v]+=dist[v]-dist[t];
+    return true;
+  }
+  tuple<ll,__int128_t> flow(ll s,ll t,ll f){
+    ll flowed=0;
+    __int128_t res=0;
+    while(flowed<f&&dijkstra(s,t)){
+      ll d=f-flowed;
       for(ll v=t;v!=s;v=prevv[v]){
-        Edge_MCF &e=G[prevv[v]][preve[v]];
+        auto &e=G[prevv[v]][preve[v]];
+        d=min(d,e.cap);
+      }
+      for(ll v=t;v!=s;v=prevv[v]){
+        auto &e=G[prevv[v]][preve[v]];
         e.cap-=d;
         G[v][e.rev].cap+=d;
       }
+      flowed+=d;
+      res+=(__int128_t)d*(h[t]-h[s]);
     }
     return tup(flowed,res);
   }

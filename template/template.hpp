@@ -46,12 +46,6 @@ using Pque=priority_queue<type_identity_t<T>>;
 template<class T=ll>
 using pque=priority_queue<type_identity_t<T>,vector<type_identity_t<T>>,greater<type_identity_t<T>>>;
 
-struct Edge{
-  ll from,to,w=1,num=-1;
-};
-using gvec=vector<Edge>;
-using gvec2=vector<gvec>;
-
 template<class T>
 bool chmax(T &a,T b){if(a<b){a=b;return 1;}return 0;}
 template<class T>
@@ -75,6 +69,43 @@ bool chmin(T &a,T b){if(b<a){a=b;return 1;}return 0;}
 
 const int IINF=2e9;
 const ll INF=4e18;
+
+struct Edge{
+  ll u,v,w=1,num=-1;
+  operator ll(){return v;}
+};
+struct Graph{
+  vec2<Edge> G;
+  vec<Edge> E;
+  Graph(){}
+  Graph(ll N):G(N){}
+  ll size(){return (ll)G.size();}
+  ll size_edge(){return (ll)E.size();}
+  vec<Edge>& operator[](ll v){return G[v];}
+  ll add_vertex(){
+    G.emplace_back();
+    return size()-1;
+  }
+  ll add_edge(ll u,ll v,ll w=1){
+    ll sz_e=size_edge();
+    E.pb({u,v,w,sz_e});
+    G[u].pb({u,v,w,sz_e});
+    G[v].pb({v,u,w,sz_e});
+    return sz_e;
+  }
+  ll add_arc(ll u,ll v,ll w=1){
+    ll sz_e=size_edge();
+    E.pb({u,v,w,sz_e});
+    G[u].pb({u,v,w,sz_e});
+    return sz_e;
+  }
+  Graph rev(){
+    Graph R(size());
+    for(auto e:E) R.E.pb({e.v,e.u,e.w,e.num});
+    for(auto &es:G) for(auto e:es) R[e.v].pb({e.v,e.u,e.w,e.num});
+    return R;
+  }
+};
 
 #ifndef LOCAL
 #define debug(x)
