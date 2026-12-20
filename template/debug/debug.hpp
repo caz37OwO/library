@@ -139,15 +139,18 @@ void debug_print(const bitset<N>& b) {
 
 template<class T>
 concept EdgeLike = requires(T x) {
-  x.to;
+  x.u;
+  x.v;
   x.w;
   x.num;
 };
 
 template<EdgeLike T>
 void debug_print(const T& e) {
-  cerr << "{to:";
-  debug_print(e.to);
+  cerr << "{u:";
+  debug_print(e.u);
+  cerr << ", v:";
+  debug_print(e.v);
   cerr << ", w:";
   debug_print(e.w);
   cerr << ", num:";
@@ -233,6 +236,12 @@ void debug_print(const vector<T>& v) {
 // ============================================================
 // set / map
 // ============================================================
+
+template<class T>
+requires requires(T& g) { g.G; g.E; g.size_edge(); }
+void debug_print(T& g) {
+  debug_print(g.G);
+}
 
 template<class T>
 void debug_print(const set<T>& s) {
