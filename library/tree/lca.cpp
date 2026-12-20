@@ -1,9 +1,11 @@
+#pragma once
+#include "template/template.hpp"
 struct LCA{
   ll N,lg;
-  gvec2 G;
+  Graph G;
   vec2<ll> par;
   vec<ll> dep,dis;
-  LCA(gvec2 g,ll root=0):N((ll)g.size()),G(g),lg(0){
+  LCA(Graph g,ll root=0):N(g.size()),lg(0),G(std::move(g)){
     while((1LL<<lg)<=N) lg++;
     build(root);
   }
@@ -18,10 +20,10 @@ struct LCA{
       ll p=BFS.front();
       BFS.pop();
       for(auto e:G[p]){
-        if(!chmin(dep[e.to],dep[p]+1)) continue;
-        dis[e.to]=dis[p]+e.w;
-        par[0][e.to]=p;
-        BFS.push(e.to);
+        if(!chmin(dep[e.v],dep[p]+1)) continue;
+        dis[e.v]=dis[p]+e.w;
+        par[0][e.v]=p;
+        BFS.push(e.v);
       }
     }
     for(ll k=1;k<lg;k++){

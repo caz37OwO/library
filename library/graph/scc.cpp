@@ -1,32 +1,43 @@
+#pragma once
 #include "template/template.hpp"
-vec2<ll> SCC(gvec2 &G){
-  ll N=(ll)G.size();
-  vec P;
-  auto dfs1=[&]()->void{
-    vec seen(N);
-    auto dfs=[&](this auto dfs,ll p)->void{
-      seen[p]=1;
-      for(auto e:G[p]) if(!seen[e.to]) dfs(e.to);
-      P.pb(p);
-    };
-    for(ll i=0;i<N;i++) if(!seen[i]) dfs(i);
-  };
-  dfs1();
-  reverse(all(P));
+vec2<ll> SCC(Graph &G){
+  ll N=G.size();
+  vec seen(N),it(N),st,P;
   vec2 res;
-  auto dfs2=[&]()->void{
-    gvec2 Grev(N);
-    for(ll i=0;i<N;i++){
-      for(auto e:G[i]) Grev[e.to].pb({e.to,e.from,e.w,e.num});
+  for(ll s=0;s<N;s++){
+    if(seen[s]) continue;
+    seen[s]=1;
+    st.pb(s);
+    while(!st.empty()){
+      ll p=st.back();
+      if(it[p]==(ll)G[p].size()){
+        P.pb(p);
+        st.pob();
+        continue;
+      }
+      ll v=G[p][it[p]++].v;
+      if(seen[v]) continue;
+      seen[v]=1;
+      st.pb(v);
     }
-    vec seen(N);
-    auto dfs=[&](this auto dfs,ll p)->void{
-      seen[p]=1;
-      for(auto e:Grev[p]) if(!seen[e.to]) dfs(e.to);
+  }
+  Graph R=G.rev();
+  reverse(all(P));
+  for(ll s:P){
+    if(!seen[s]) continue;
+    seen[s]=0;
+    st.pb(s);
+    res.emplace_back();
+    while(!st.empty()){
+      ll p=st.back();
+      st.pob();
       res.back().pb(p);
-    };
-    for(ll i=0;i<N;i++) if(!seen[P[i]]) res.pb(vec(0)),dfs(P[i]);
-  };
-  dfs2();
+      for(ll v:R[p]){
+        if(!seen[v]) continue;
+        seen[v]=0;
+        st.pb(v);
+      }
+    }
+  }
   return res;
 }
